@@ -1,8 +1,50 @@
-# Aquivo ATO Card · 1.2.1
+# Aquivo ATO Card · 1.5.0
 
 A Home Assistant dashboard card for Aquivo ATO, using Zigbee2MQTT. Shows water reserve, pump, float switch, water added today and last top-up. Bundled offline translations: **Slovenčina · Čeština · Magyar · Polski · English · Deutsch · Français**.
 
 [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=maros22&repository=aquivo-ato-card&category=plugin)
+
+## 1.5.0
+
+A seven-day chart below the gauges shows today and the previous six calendar days in the Home Assistant time zone. Tap the chart or the daily volume to see the details. Select a day to read the exact amount in millilitres. Arrow keys move between days and Escape closes the chart.
+
+The chart reuses Recorder history for the lifetime volume sensor. A dash means a missing reading at a day boundary. A weekly total appears only with seven known values. Today follows the same settled reading as the daily row. No additional entities or device commands are required.
+
+## 1.4.2
+
+The card now matches the top margin of AquaEL UltraMax BT when the two cards appear side by side. The margin scales with the viewport from 8 to 36 px.
+
+## 1.4.1
+
+The card aligns with AquaEL UltraMax BT in the same dashboard column. Side margins are 12 px each, or 8 px on screens up to 640 px wide. The maximum width stays at 864 px.
+
+## 1.4.0
+
+Two gauges show the estimated water reserve and the share used of the device’s 24-hour safety limit. Added today uses Home Assistant history since midnight. Expand Details for flow, total usage, the device web link and the separate counter reset.
+
+Open Refill reservoir to enter the total volume after filling. Half and full presets only change the form. In AUTO, choose SERVICE to pause top-ups, wait for the stop and save separately. Confirm any remaining alarm after checking its cause, then enable AUTO from the header when ready. Cancel leaves the mode as it is. Calibration has 5-second adjustment buttons and still accepts any whole duration from 5 to 60 seconds.
+
+## 1.3.3
+
+The card checks the reservoir sensor after saving a refill. Firmware 1.2.1 can release the empty alarm when you enter a positive balance. With firmware 1.2.0, an active empty alarm appears alongside its acknowledgment button above the tabs once the device reports water. Confirm only after filling the reservoir. When the device is ready, select SERVICE in the header to switch to AUTO. Refilling never sends an alarm reset, a counter reset or an AUTO command from the card.
+
+## 1.3.2
+
+Reservoir refill and counter confirmation now use opaque native modal dialogs above the dashboard. They fit the viewport, scroll internally on short screens, preserve edits during state/language updates, and return keyboard focus on cancel. Opening or closing them never changes the reservoir or pump. Device changes/disconnection close the dialog.
+
+## 1.3.1
+
+The compact mode button now has rectangular corners. A late confirmed mode clears its earlier timeout message; the card still displays only confirmed device state and never retries a mode command automatically.
+
+## 1.3.0
+
+The header is now a compact mode button: **AUTO is green, SERVICE is red**, unavailable is grey. It uses confirmed device state; when pumping, waiting for a reply or offline it prioritizes SERVICE/Stop. The two large mode buttons are removed.
+
+**Overview / Calibration** tabs provide bounded 5–60 second measurement, Stop, measured volume entry (0.1–5000 ml), save and discard through the existing Zigbee entities. There is no scheduler. Float control stays autonomous in the firmware and works without HASS or Wi-Fi. Tube priming is linked to the existing ATO web interface.
+
+Calibration requires SERVICE and a stopped pump. Fill the tube, direct its outlet into a measuring container outside the aquarium, start with 5 seconds, measure the collected volume and save. The card waits for device confirmation, without automatic retries or enabling AUTO. **Existing firmware clears the reservoir estimate when measurement starts**; enter the actual remaining water afterward, then enable AUTO yourself. The firmware counts the measured volume toward consumption and the protective limit. Neither these accounting rules nor the safety limits are changed by the card.
+
+Seven offline languages, input/focus preservation during live updates and missing-entity fallback are included. This is a frontend update: no firmware flash, HASS restart or re-pairing is needed when the existing calibration entities are available. Installing or opening the card does not start measurement.
 
 ## 1.2.1
 
@@ -31,7 +73,7 @@ Resource, if HACS does not add it automatically: `/hacsfiles/aquivo-ato-card/aqu
 
 ## Local installation
 
-Download `aquivo-ato-card.js` from Releases or the ATO web interface. Copy to `/config/www/` (or `/homeassistant/www/`) and add `/local/aquivo-ato-card.js?v=1.2.1` as a JavaScript module in Settings → Dashboards → menu → Resources. Reload and use the YAML above. The ZIP also contains the optional `aquivo_ato` helper integration and its guide. Use only one resource: when switching to HACS, remove the old resource entry to avoid loading the card twice. Keep the dashboard, device and entities to preserve history.
+Download `aquivo-ato-card.js` from the [1.5.0 release](https://github.com/maros22/aquivo-ato-card/releases/tag/v1.5.0). The copy bundled with the device firmware may be older. Copy to `/config/www/` (or `/homeassistant/www/`) and add `/local/aquivo-ato-card.js?v=1.5.0` as a JavaScript module in Settings → Dashboards → menu → Resources. Reload and use the YAML above. The ZIP also contains the optional `aquivo_ato` helper integration and its guide. Use only one resource: when switching to HACS, remove the old resource entry to avoid loading the card twice. Keep the dashboard, device and entities to preserve history.
 
 ## Slovenčina
 
